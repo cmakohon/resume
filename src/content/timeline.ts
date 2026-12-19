@@ -138,10 +138,10 @@ export const eras: TimelineEra[] = [
     company: "Lowe's Companies",
     role: "Senior Software Engineer",
     start: "Mar 2025",
-    end: "Present",
-    years: "2025–Now",
+    end: "Nov 2026",
+    years: "2025–2026",
     summary:
-      "IoT and RFID work for retail at scale, mostly quick proofs of concept that still have to pass a normal production review. I'm the one who brought agentic tooling to the team, and it took our vulnerability fixes from 2–3 days to 1–2 hours.",
+      "IoT and RFID work for retail at scale, mostly quick proofs of concept that still had to pass a normal production review. I was the one who brought agentic tooling to the team, and it took our vulnerability fixes from 2–3 days to 1–2 hours.",
     projects: [
       {
         id: "rfid-poc",
@@ -197,5 +197,15 @@ export const eras: TimelineEra[] = [
         tech: ["React", "TypeScript"],
       },
     ],
+  },
+  {
+    id: "cyera",
+    company: "Cyera",
+    role: "Senior Security Engineer",
+    start: "Nov 2026",
+    end: "Present",
+    years: "2026–Now",
+    // EDIT-ME: add project cards here once there is work that can be talked about.
+    summary: "Building out security tooling and a fully agentic SOC.",
   },
 ]

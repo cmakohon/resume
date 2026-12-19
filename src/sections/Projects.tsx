@@ -1,6 +1,6 @@
 import { motion } from "motion/react"
 import { useReveal } from "@/components/reveal"
-import { projects, projectsIntro } from "@/content/projects"
+import { projects } from "@/content/projects"
 
 export function Projects() {
   const { theme, still, container, item } = useReveal()
@@ -28,12 +28,6 @@ export function Projects() {
         >
           Things I'm building on my own time.
         </motion.h2>
-        <motion.p
-          className="max-w-[56ch] text-base leading-relaxed text-muted-foreground"
-          variants={item}
-        >
-          {projectsIntro}
-        </motion.p>
       </motion.header>
 
       {/* Product rows, one per app. A ledger, not a card grid. */}
@@ -47,26 +41,38 @@ export function Projects() {
         {projects.map((project) => (
           <motion.article
             key={project.id}
-            className="grid grid-cols-1 gap-6 border-t border-border py-12 last:border-b lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
+            className="grid grid-cols-1 gap-6 border-t border-border py-12 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
             variants={item}
             aria-labelledby={`project-${project.id}`}
           >
-            <div className="flex flex-col gap-3">
-              <p className="label-mono flex items-center gap-3 text-muted-foreground">
-                {project.platform}
-                <span aria-hidden="true" className="text-accent">
-                  ·
-                </span>
-                <span className={project.status === "Live" ? "text-primary" : undefined}>
-                  {project.status}
-                </span>
-              </p>
-              <h3
-                id={`project-${project.id}`}
-                className="text-3xl font-semibold tracking-tight"
-              >
-                {project.name}
-              </h3>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-4">
+                {/* Decorative: the name is right beside it. Both icons are full-bleed squares, cut to an app-icon corner here. */}
+                <img
+                  src={project.logo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="size-14 shrink-0 rounded-[22%] border border-border"
+                />
+                <div className="flex flex-col gap-2">
+                  <p className="label-mono flex items-center gap-3 text-muted-foreground">
+                    {project.platform}
+                    <span aria-hidden="true" className="text-accent">
+                      ·
+                    </span>
+                    <span className={project.status === "Live" ? "text-primary" : undefined}>
+                      {project.status}
+                    </span>
+                  </p>
+                  <h3
+                    id={`project-${project.id}`}
+                    className="text-3xl font-semibold tracking-tight"
+                  >
+                    {project.name}
+                  </h3>
+                </div>
+              </div>
               <p className="max-w-[34ch] text-base leading-relaxed text-muted-foreground">
                 {project.tagline}
               </p>
@@ -86,15 +92,21 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-              {project.store && (
-                <a
-                  href={project.store.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="label-mono self-start text-primary transition-colors hover:text-foreground"
-                >
-                  {project.store.label} ↗
-                </a>
+              {project.links && (
+                <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                  {project.links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="label-mono text-primary transition-colors hover:text-foreground"
+                      >
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           </motion.article>

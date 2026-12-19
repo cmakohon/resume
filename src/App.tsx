@@ -9,7 +9,6 @@ import { Footer } from "@/sections/Footer"
 import { Header } from "@/sections/Header"
 import { Hero } from "@/sections/Hero"
 import { HowIWork } from "@/sections/HowIWork"
-import { LookingFor } from "@/sections/LookingFor"
 import { Projects } from "@/sections/Projects"
 import { Skills } from "@/sections/Skills"
 import { Timeline } from "@/sections/Timeline"
@@ -23,13 +22,12 @@ export default function App() {
         <FooterRevealContent>
           <main>
             <Hero />
-            {/* Act one is the work, act two is the person and the fit. */}
+            {/* Act one is the work, act two is the person. */}
             <Timeline />
             <HowIWork />
             <Skills />
             <Projects />
             <About />
-            <LookingFor />
           </main>
           {/* Contact jump target. The footer is sticky *behind* this layer, so
               the scroll that uncovers it is the one that ends the content. */}

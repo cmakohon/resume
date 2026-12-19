@@ -23,16 +23,21 @@ export const site = {
     { id: "skills", label: "Toolbox", from: "lg" },
     { id: "projects", label: "Projects", from: "lg" },
     { id: "about", label: "About", from: "sm" },
-    { id: "looking-for", label: "Looking for", from: "sm" },
     { id: "contact", label: "Contact", from: "base" },
   ],
   hero: {
     headline: "I love solving problems for people.",
-    deck: "Senior Fullstack Engineer, building with agentic tools every day. Consulting, banking, and now retail.",
+    deck: "Senior Fullstack Engineer, building with agentic tools every day. Consulting, banking, retail, and now security.",
+    /**
+     * The hero rolls through these in place of the first one, which has to
+     * appear in `deck` word for word. Everywhere else (the tab title, the
+     * Markdown export, the resume PDF) the deck stays as written above.
+     */
+    qualifiers: ["Fullstack", "Security", "Agentic", "Frontend", "Whatever"],
     subline:
       "I've been writing software for nine-plus years. The tools keep changing (I do miss hunting for the perfect CSS property), but the goal hasn't: build things that make someone's day a little better.",
     /** Mono credential strip under the calls to action. Chronological. */
-    credentials: ["9+ years", "CapTech", "Bank of America", "Lowe's"],
+    credentials: ["9+ years", "CapTech", "Bank of America", "Lowe's", "Cyera"],
   },
   // EDIT-ME: headshot at /public/headshot.jpg
   personalNote:

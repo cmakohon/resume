@@ -5,9 +5,8 @@
 // Relative imports with extensions on purpose: vite.config.ts imports this
 // file too, and the config is type-checked as Node ESM without the @ alias.
 
-import { lookingForGroups, lookingForIntro } from "../content/lookingFor.ts"
 import { workPrinciples, workStatement } from "../content/howIWork.ts"
-import { projects, projectsIntro } from "../content/projects.ts"
+import { projects } from "../content/projects.ts"
 import { site } from "../content/site.ts"
 import { skillGroups } from "../content/skills.ts"
 import { eras, type TimelineEra } from "../content/timeline.ts"
@@ -93,7 +92,7 @@ export function buildFullMarkdown(origin = ""): string {
     lines.push(`- **${group.label}:** ${group.items.join(", ")}`)
   )
 
-  lines.push("", `## ${navLabel("projects")}`, "", projectsIntro)
+  lines.push("", `## ${navLabel("projects")}`)
   projects.forEach((project) => {
     lines.push(
       "",
@@ -105,17 +104,12 @@ export function buildFullMarkdown(origin = ""): string {
       "",
       `Tech: ${project.tech.join(", ")}`
     )
-    if (project.store) {
-      lines.push("", `[${project.store.label}](${project.store.href})`)
+    if (project.links) {
+      lines.push("", ...project.links.map((link) => `- [${link.label}](${link.href})`))
     }
   })
 
   lines.push("", `## ${navLabel("about")}`, "", site.personalNote)
-
-  lines.push("", "## What I'm looking for", "", lookingForIntro)
-  lookingForGroups.forEach((group) =>
-    lines.push("", `### ${group.title}`, "", group.body)
-  )
 
   return lines.join("\n") + "\n"
 }
@@ -131,7 +125,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Site",
     "",
-    "- [Full site as Markdown](/llms-full.txt): work history, how I work, toolbox, personal projects, about me, and what I'm looking for",
+    "- [Full site as Markdown](/llms-full.txt): work history, how I work, toolbox, personal projects, and about me",
     "- [Home page](/): the same content as a web page",
     "",
     "## Optional",
