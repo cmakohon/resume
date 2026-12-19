@@ -105,8 +105,8 @@ export function buildFullMarkdown(origin = ""): string {
       "",
       `Tech: ${project.tech.join(", ")}`
     )
-    if (project.store) {
-      lines.push("", `[${project.store.label}](${project.store.href})`)
+    if (project.links) {
+      lines.push("", ...project.links.map((link) => `- [${link.label}](${link.href})`))
     }
   })
 
