@@ -1,9 +1,6 @@
 // Personal projects: things built on my own time, living at their own addresses.
 // Kept out of the timeline on purpose so the career reads as one line.
 
-export const projectsIntro =
-  "Two things I built because I wanted them to exist, and both are out. DexFlip is on the App Store, and No Mulligans has a new hole every day."
-
 export type ProjectStatus = "Live" | "TestFlight beta" | "In progress"
 
 export interface PersonalProject {

@@ -1,6 +1,6 @@
 import { motion } from "motion/react"
 import { useReveal } from "@/components/reveal"
-import { projects, projectsIntro } from "@/content/projects"
+import { projects } from "@/content/projects"
 
 export function Projects() {
   const { theme, still, container, item } = useReveal()
@@ -28,12 +28,6 @@ export function Projects() {
         >
           Things I'm building on my own time.
         </motion.h2>
-        <motion.p
-          className="max-w-[56ch] text-base leading-relaxed text-muted-foreground"
-          variants={item}
-        >
-          {projectsIntro}
-        </motion.p>
       </motion.header>
 
       {/* Product rows, one per app. A ledger, not a card grid. */}
@@ -47,7 +41,7 @@ export function Projects() {
         {projects.map((project) => (
           <motion.article
             key={project.id}
-            className="grid grid-cols-1 gap-6 border-t border-border py-12 last:border-b lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
+            className="grid grid-cols-1 gap-6 border-t border-border py-12 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
             variants={item}
             aria-labelledby={`project-${project.id}`}
           >

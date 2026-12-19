@@ -3,6 +3,7 @@ import { useRef, useState } from "react"
 import { useAmbient } from "@/components/ambient"
 import { CopyMarkdown } from "@/components/CopyMarkdown"
 import { RisingDots } from "@/components/RisingDots"
+import { RotatingWord } from "@/components/RotatingWord"
 import { SplitReveal } from "@/components/motion-ui/split-reveal"
 import { useMotionUITheme, useMotionUITransition } from "@/components/motion-ui/ui-theme"
 import { site } from "@/content/site"
@@ -37,6 +38,12 @@ export function Hero() {
   const SUBLINE_AT = 0.25
   const ACTIONS_AT = 0.3
   const CREDENTIALS_AT = 0.35
+
+  // The deck with its qualifier cut out, so that one word can roll.
+  const { deck, qualifiers } = site.hero
+  const cutAt = deck.indexOf(qualifiers[0])
+  const deckBefore = deck.slice(0, cutAt)
+  const deckAfter = deck.slice(cutAt + qualifiers[0].length)
 
   return (
     <section
@@ -80,7 +87,19 @@ export function Hero() {
             animate={headlineStarted || still ? rise : undefined}
             transition={follow(DECK_AT)}
           >
-            {site.hero.deck}
+            {cutAt < 0 ? (
+              deck
+            ) : (
+              <>
+                {deckBefore}
+                <RotatingWord
+                  words={qualifiers}
+                  start={headlineStarted || still}
+                  className="text-primary"
+                />
+                {deckAfter}
+              </>
+            )}
           </motion.p>
         </div>
 
